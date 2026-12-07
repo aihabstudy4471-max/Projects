@@ -63,3 +63,42 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Look at the blank train: was it cancelled?
 - Add "cancelled" and "late" (5+ minutes) columns
 - First real question: what % of my trains are late?
+## 2026-12-07 - First findings and first chart
+
+### Since last time
+- Took a 2-week break and did a pandas course
+- Re-ran collect.py for October to retry the failed trains: now 210 trains (Oct-Nov 2026), about 30 per train time
+
+### What I built
+- New True/False columns in analysis.ipynb:
+  - late: arrived 5+ minutes late (df["arr_delay_mins"] >= 5)
+  - cancelled: no arrival time recorded (.isna())
+  - late_or_cancelled: either one (| means "or")
+- Late % by train time with groupby, and a first bar chart with .plot(kind="bar")
+
+### Findings
+- 25.2% of trains were 5+ minutes late; 29.0% were late or cancelled (8 cancelled out of 210)
+- This matches the station's reputation for delaying about a third of its trains (sanity check)
+- By departure time from Swindon (late or cancelled):
+  - 06:59 24% | 07:20 25% | 07:32 3% | 07:56 32% | 08:20 50% | 08:56 39% | 09:25 28%
+- The 07:32 is by far the most reliable (1 bad morning out of 29); the 08:20 is the worst (16 out of 32)
+
+### What I learned
+- df["new"] = ... makes a new column: name on the left, values on the right
+- A blank compared to a number gives False, so cancelled trains don't count as "late" unless I add them
+- .mean() of a True/False column gives the percentage that are True
+- Only the last line of a notebook cell is shown; use print() for more
+- groupby("col")["other"].mean() splits into groups and calculates per group
+- .agg(["mean", "count"]) shows how many trains each % is based on
+- Big differences (3% vs 50%) are trustworthy with ~30 trains; small ones (24% vs 25%) are not
+
+### Caveats
+- Data is only October-November, which is autumn (leaves on the line), so it may be worse than the rest of the year
+- "Cancelled" just means no arrival time recorded; some could be part-cancellations or missing data (check reason_code)
+- planned_dep loses its leading zero (659 instead of 0659) because pandas reads it as a number
+
+### Next
+- Doing a matplotlib course
+- Make the chart readable: title, axis labels, % on the y-axis, 07:32 style times, highlight best/worst, save as an image
+- Go deeper on my own: by weekday, how late (minutes), delay reasons, by month (needs more data)
+- Collect more months to test whether autumn is worse
