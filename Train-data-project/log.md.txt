@@ -102,3 +102,30 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Make the chart readable: title, axis labels, % on the y-axis, 07:32 style times, highlight best/worst, save as an image
 - Go deeper on my own: by weekday, how late (minutes), delay reasons, by month (needs more data)
 - Collect more months to test whether autumn is worse
+
+## 2026-12-08 - Seaborn course and a proper chart
+
+### Learning
+- Did Kaggle's Data Visualization course (seaborn): line, bar, heatmap, scatter, histogram charts
+- Chose seaborn because it makes good-looking statistical charts with little code, and it sits on top of matplotlib, so plt.title(), plt.xlabel() etc. still work
+- Loaded a Kaggle dataset in a Kaggle notebook: + Add Input, then copy the file's path (must point at the .csv file, in quotes)
+
+### What I built
+- Rebuilt the late % by train chart with sns.barplot:
+  - plt.figure(figsize=(14, 6)) for a wider chart
+  - Title and axis labels with plt.title(), plt.xlabel(), plt.ylabel()
+  - Percentages instead of decimals (multiplied by 100)
+  - Times shown as 07:32 instead of 732: astype(str), .str.zfill(4), then add a colon
+- Started on highlighting the best (07:32, green) and worst (08:20, red) trains, with everything else grey
+
+### What I learned
+- "name 'x' is not defined" usually means the notebook restarted and forgot my variables: click Run All
+- Code must come before the code that uses it, or Run All breaks on a fresh start
+- The Text(...) line under a chart is just the last line's output; plt.show() hides it
+- A red dot next to a line is a breakpoint (debugging marker), not an error
+
+### Next
+- Finish the chart: colours, plt.savefig("late_by_train.png", dpi=150, bbox_inches="tight"), plt.show()
+- Move the by_train line to the top of the chart cells so Run All works from scratch
+- Solo task: is any weekday worse? pd.to_datetime() + .dt.day_name(), groupby, bar chart, fix the day order with .reindex()
+- Then: histogram of how late trains are, and a heatmap of train time x weekday
