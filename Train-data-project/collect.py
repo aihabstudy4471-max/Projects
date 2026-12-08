@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 import requests
 
+
 # ---------- settings you can change ----------
 DATE_FROM = date(2026, 10, 1)    # start of the period to collect
 DATE_TO = date(2026, 10, 31)     # end of the period to collect
