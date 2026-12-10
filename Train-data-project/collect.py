@@ -15,8 +15,8 @@ import requests
 
 
 # ---------- settings you can change ----------
-DATE_FROM = date(2026, 10, 1)    # start of the period to collect
-DATE_TO = date(2026, 10, 31)     # end of the period to collect
+DATE_FROM = date(2025, 12, 10)    # start of the period to collect
+DATE_TO = date(2026, 11, 30)     # end of the period to collect
 FROM_TIME = "0630"               # earliest departure from Swindon
 TO_TIME = "1245"                 # latest departure from Swindon
 OUTPUT_FILE = "delays_raw.csv"
