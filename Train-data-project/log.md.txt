@@ -129,3 +129,52 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Move the by_train line to the top of the chart cells so Run All works from scratch
 - Solo task: is any weekday worse? pd.to_datetime() + .dt.day_name(), groupby, bar chart, fix the day order with .reindex()
 - Then: histogram of how late trains are, and a heatmap of train time x weekday
+
+## 2026-12-10 - Weekdays, later trains, a data-quality fix and fare bands
+
+### Charts
+- Finished the train chart: by_train created before it's used, saved as late_by_train.png (savefig BEFORE plt.show(), or the image is blank)
+- Weekday chart (late_by_day.png): pd.to_datetime(df["date"]).dt.day_name(), groupby, then .reindex() to put Monday-Friday in order
+  - Morning trains only: Mon 19%, Tue 34%, Wed 35%, Thu 20%, Fri 37% late or cancelled
+  - Caution: only ~8 of each weekday, and one bad morning (e.g. a signal failure) delays every train that day, so each bar is really ~8 mornings, not ~40 independent trains
+
+### More data
+- Changed TO_TIME in collect.py to 1245 (I sometimes leave up to 12:45) and re-ran Oct-Nov: 370 trains, no failures
+- Adding later trains pushed late (5+ min) from 25% to 34%: the later trains are much less reliable
+
+### Data-quality problem I spotted
+- The chart showed train times that don't exist in real life (09:58 AND 10:00, 10:23 AND 10:26...)
+- The odd times each had exactly 5 journeys, all in the same week, each 2-5 minutes after a regular train
+- Conclusion: the regular trains were retimed for one week of engineering works
+- Fix: a dictionary mapping each odd time to its regular train, then df["service"] = df["planned_dep"].replace(retimed)
+  - Kept the data instead of dropping it: dropping would have hidden a bad week and made off-peak look better than it was
+- Later trains also appear on fewer days (13-19 vs ~30). collect.py had no failures, so the API didn't list them; possibly cancellations it leaves out. If so, off-peak is even worse than my numbers show
+
+### Fare bands (the headline finding)
+- pd.cut(df["service"], bins=[0, 930, 1000, 2400], labels=["peak", "in-between", "off-peak"], right=False)
+  - Peak: before 09:30 | In-between: 09:35 and 09:58 | Off-peak: 10:23 onwards (to double-check against real fare times)
+
+| Fare band  | Late or cancelled | Trains |
+|------------|-------------------|--------|
+| Peak       | 29%               | 211    |
+| In-between | 30%               | 37     |
+| Off-peak   | 52%               | 122    |
+
+- Off-peak trains were late or cancelled almost twice as often as peak (52% vs 29%)
+- The in-between trains matched peak reliability at a cheaper fare (only 37 trains, so a bit less certain)
+- This matches my own experience: peak trains feel reliable, off-peak ones are the annoying ones
+- Possible reasons (guesses, not proven): engineering work outside peak, delays building up through the day, longer routes from London
+
+### What I learned
+- groupby: the first column decides which pile each train goes in, the second is what gets calculated on each pile. Group by categories, calculate on numbers or True/False
+- df["col"] picks a column; df[True/False list] keeps rows; df["new"] = ... adds a column. The left side of = decides where the result goes
+- agg count = total trains in each group, not how many were late
+- Strange results (100% late!) are often a data problem: check the counts before believing them
+- Started a pandas cheat sheet (pandas_cheatsheet.md)
+
+### Next
+- Colour the train chart by fare band and update its title
+- Check the real fare cut-off times
+- Histogram: when trains are late, how late? (sns.histplot on late_trains, plus mean, median, max)
+- Heatmap of train time x weekday
+- Tidy the notebook (remove experiments, add text notes) and write the README
