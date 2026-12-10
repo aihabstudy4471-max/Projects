@@ -178,3 +178,32 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Histogram: when trains are late, how late? (sns.histplot on late_trains, plus mean, median, max)
 - Heatmap of train time x weekday
 - Tidy the notebook (remove experiments, add text notes) and write the README
+
+## 2026-12-10 (session 2) - Full 6 months, conclusions, and "how late is late?"
+
+### What I did
+- Collected the full dataset: 1,923 weekday trains, 1 June - 30 November 2026
+- Found the API only keeps about 6 months of history (a March test returned 0 trains with no error), so no winter/spring data yet - plan to collect each new month
+- Removed 3 one-off trains (07:08, 11:51, 12:08) that only ran on a single day
+- Added a month column (`.dt.to_period("M")`), a by-month bar chart, and a line chart of fare band by month
+- Filled in the Conclusions and Limitations, and started the README
+
+### Findings
+- 43% of trains late (5+ min) or cancelled; 70 cancelled
+- Peak 34%, in-between 35%, off-peak 56% - and off-peak was worse than peak in **every** month
+- Best train 07:32 (~12%), worst 11:22 and 12:22 (~65%)
+- September worst (~53%), November best (~34%) - autumn was NOT worse, which I expected it to be
+- Tested "late" as 1, 3 and 5 minutes: off-peak was worst every time
+- At 1 minute, about 89% of trains are late, and the 06:59, 07:56, 08:20 and 08:56 were late on 100% of days - something systematic, not bad luck
+
+### What I learned
+- Sample size: the 07:32 looked 3% late with 29 journeys, settled at 12% with 127
+- Ceiling effect: when almost everything is "late", differences get squashed near 100%, which is why 5 minutes works better for comparisons
+- A finding is stronger if it holds under different definitions (1/3/5 min) and in every month
+
+### Next
+- Write my parts of the README (intro, key findings, how I did it, what I learned)
+- Check the 08:20: is it always exactly 1 min late (a rounding quirk) or 2-4 min (timetable too tight)?
+- New section: minutes lost on the journey (arr delay - dep delay) to test "the timetable is unrealistic"
+- "Did I miss my bus?" chart: % late for 0-20 min delays, lines at 1, 5 and my 6-minute bus buffer
+- Later: evening commute (Bath -> Swindon) as a separate notebook
