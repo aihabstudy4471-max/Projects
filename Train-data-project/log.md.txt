@@ -207,3 +207,34 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - New section: minutes lost on the journey (arr delay - dep delay) to test "the timetable is unrealistic"
 - "Did I miss my bus?" chart: % late for 0-20 min delays, lines at 1, 5 and my 6-minute bus buffer
 - Later: evening commute (Bath -> Swindon) as a separate notebook
+
+## 2026-12-11 - README, and was the timetable realistic?
+
+### What I did
+- Wrote the README myself (intro, key findings, how I did it, what I learned) and fixed the facts after review
+- Checked the Swindon Advertiser article: only 30% of Swindon's services were on time (On Time Trains, 12 weeks), 2,498th of 2,639 stations - a stricter definition than my 5 minutes
+- GWR moves into public ownership this weekend, so this analysis covers June–November 2026, before the change. Part 2 around February (the API only keeps ~6 months, so no later than May)
+- New notebook section: "Was the timetable realistic?"
+
+### Findings
+- The 08:20 was never on time, but it was usually 2–3 minutes late, not exactly 1 - so it wasn't a rounding quirk
+- Minutes lost on the journey = arrival delay − departure delay. Median: 3 minutes
+- 1,003 of 1,923 trains left Swindon on time and still lost a median of 3 minutes before Bath
+- Peak trains leave on time and lose time on the way; late-morning trains (11:33, 12:22) are already late leaving Swindon - delays build up through the morning
+- Converted times to minutes since midnight to get each train's planned journey time: most trains are given 22–23 minutes, but the journey actually takes about 26 (median)
+- The 07:32 is given 28 minutes - the only train that makes up time, and the reason it's the most reliable
+
+### What I learned
+- value_counts() counts each value; sort_index() puts them in order
+- Filter first into a variable (t820 = df[...]), then pick a column from it
+- Select two columns with double brackets [["a", "b"]]; .plot(kind="bar", stacked=True) for stacked bars
+- // (whole-number division) and % (remainder) to turn 856 into 8 hours and 56 minutes
+- .reset_index() turns the groupby index back into a normal column; seaborn needs data= to know which table to use
+- plt.plot([x1, x2], [y1, y2]) draws a line; plt.legend() with no list uses each line's own label
+- Rule out data quirks before trusting a surprising result
+- Dropped the "missed my bus" idea: it relied on bus times I don't have data for
+
+### Next
+- Post on LinkedIn (draft ready)
+- Fill in my own notes in pandas_cheatsheet.md
+- Part 2 around February: did anything change after GWR moved into public ownership? Compare like-for-like months where possible
