@@ -4,6 +4,13 @@
      (You commute this route for uni, Swindon has a reputation for delays,
      you wanted real numbers instead of a feeling.) -->
 
+I commute to university from Swindon to Bath.
+
+Swindon is renowned to be one of the worst train stations in the country with approximately 1/3 of their trains being delayed or cancelled.
+
+I wanted to see how often my mornings trains are actually late.
+
+
 ## Key findings
 
 Based on 1,923 weekday trains, June–November 2026.
