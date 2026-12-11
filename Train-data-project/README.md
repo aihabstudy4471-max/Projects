@@ -1,21 +1,20 @@
 # How often is my train late? Swindon → Bath Spa
 
 I commute to university from Swindon to Bath Spa station.
-Swindon is known to be one of the worst train stations in the country with approximately 1/3 of its trains being delayed or cancelled.
+Swindon is one of the worst-performing stations in the country: only 30% of its services are on time, ranking it 2,498th out of 2,639 stations.
+
+[Swindon Advertiser](https://www.swindonadvertiser.co.uk/news/25766133.swindon-train-station-remains-among-worst-country/)
+
 I wanted to see how often my morning trains are actually late.
 On my route, using my own definition, it was 43%.
-
-[https://www.swindonadvertiser.co.uk/news/25766133.swindon-train-station-remains-among-worst-country/]
-
-I wanted to see how often my morning trains are actually late.
 
 
 ## Key findings
 
 Based on 1,923 weekday trains, June–November 2026.
 
-- In every month, off-peak trains had a 56% chance of being late or cancelled compared to peak trains 34%.  
-- Overall 43% of trains were late or cancelled with 39% were late by 5+ minutes plus 70 cancellations. That's 2 in every 5 journeys!
+- Off-peak trains had a 56% chance of being late or cancelled overall compared to peak trains 34%. Off-peak was worse in every month.  
+- Overall 43% of trains were late or cancelled and 39% were late by 5+ minutes plus 70 cancellations. That's 2 in every 5 journeys!
 - Best train was the 07:32 being late or cancelled only 12% of the time and the worst was the 11:22 and 12:22 which are late or cancelled about 65% of the time
 - Monday was the best at about 38% and Wednesday to Friday was the worst with about 45%.
 
@@ -37,7 +36,7 @@ Based on 1,923 weekday trains, June–November 2026.
 
 - Sample size matters. With about 29 journeys the 07:32 was seen as almost perfect with only 3% of the time being delayed. Increasing the sample size showed it at 12% but still proves that it is the most reliable.
 - The mean time a train was delayed was 12 minutes. However this shouldn't be seen as the typical time a train is delayed as there were a few very long delays some being up to 80 minutes which can push the mean up so using the median (9 minutes) can be a more suitable fit.
-- I assumed the leaf-fall months would be the worst as leaves on tracks can cause disruptions. This theory was in fact refuted as the worst month was September at 53%. But the leaf-fall months of October and November were 40% and 34% respectively.
+- I assumed the leaf-fall months would be the worst, as leaves on the tracks cause disruption. The data showed the opposite: October (40%) and November (34%) were among the best months, while the worst was September (53%).
 
 ## Limitations
 
