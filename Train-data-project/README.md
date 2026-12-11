@@ -17,10 +17,14 @@ Based on 1,923 weekday trains, June–November 2026.
 - Overall 43% of trains were late or cancelled and 39% were late by 5+ minutes plus 70 cancellations. That's 2 in every 5 journeys!
 - Best train was the 07:32 being late or cancelled only 12% of the time and the worst was the 11:22 and 12:22 which are late or cancelled about 65% of the time
 - Monday was the best at about 38% and Wednesday to Friday was the worst with about 45%.
+- 1,003 trains which left on time still lost a median of 3 minutes.
 
 ![% of each train late or cancelled, coloured by fare band](late_by_train.png)
 
 ![Off-peak vs peak by month](fare_band_by_month.png)
+
+![Minutes_lost vs projected journey time](journey_delay_chart.png)
+
 
 ## How I did it
 
@@ -44,6 +48,8 @@ Based on 1,923 weekday trains, June–November 2026.
 - One route, one direction, mornings only (06:30–12:45).
 - "Late" means 5+ minutes - my own cut-off. "Cancelled" means no arrival time was recorded.
 - Covers June-November 2026 before GWR moved into public ownership.
+- The stacked bar chart adds together two medians. That's approximately the typical arrival delay, but not exactly.
+
 
 ## Run it yourself
 
