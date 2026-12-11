@@ -13,6 +13,7 @@ On my route, using my own definition, it was 43% late or cancelled.
 
 Based on 1,923 weekday trains, June–November 2026.
 
+- The journey typically takes about 26 minutes, but most trains are timetabled for only 22–23 - so they lose 3–4 minutes almost every day. The 07:32 is given 28 minutes, which is why it's the only train that makes up time and the most reliable train.
 - Off-peak trains had a 56% chance of being late or cancelled overall compared to peak trains 34%. Off-peak was worse in every month.  
 - Overall 43% of trains were late or cancelled and 39% were late by 5+ minutes plus 70 cancellations. That's 2 in every 5 journeys!
 - Over half of trains (1,003) left Swindon on time but still lost a median of 3 minutes on the way to Bath. Later trains were already late leaving Swindon.
@@ -21,6 +22,8 @@ Based on 1,923 weekday trains, June–November 2026.
 
 
 ![% of each train late or cancelled, coloured by fare band](late_by_train.png)
+
+![The less time the timetable allows, the more time trains lose](scatter_graph_journey.png)
 
 ![Off-peak vs peak by month](fare_band_by_month.png)
 
@@ -41,6 +44,7 @@ Based on 1,923 weekday trains, June–November 2026.
 
 - Sample size matters. With about 29 journeys the 07:32 was seen as almost perfect with only 3% of the time being delayed. Increasing the sample size showed it at 12% but still proves that it is the most reliable.
 - The mean time a train was delayed was 12 minutes. However this shouldn't be seen as the typical time a train is delayed as there were a few very long delays some being up to 80 minutes which can push the mean up so using the median (9 minutes) can be a more suitable fit.
+- Check for data quirks before trusting a result. The 08:20 was "late" on every single day at a 1-minute threshold, which could have been a rounding quirk - but it was usually 2–3 minutes late, not exactly 1, so the lateness was real.
 - I assumed the leaf-fall months would be the worst, as leaves on the tracks cause disruption. The data showed the opposite: October (40%) and November (34%) were among the best months, while the worst was September (53%).
 
 ## Limitations
@@ -49,6 +53,7 @@ Based on 1,923 weekday trains, June–November 2026.
 - One route, one direction, mornings only (06:30–12:45).
 - "Late" means 5+ minutes - my own cut-off. "Cancelled" means no arrival time was recorded.
 - Covers June-November 2026 before GWR moved into public ownership.
+- Planned and actual times are in whole minutes, so each journey time can be off by up to a minute.
 - The stacked bar chart adds together two medians. That's approximately the typical arrival delay, but not exactly.
 
 
