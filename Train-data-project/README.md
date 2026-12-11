@@ -4,11 +4,13 @@
      (You commute this route for uni, Swindon has a reputation for delays,
      you wanted real numbers instead of a feeling.) -->
 
-I commute to university from Swindon to Bath.
+I commute to university from Swindon to Bath Spa station.
+Swindon is known to be one of the worst train stations in the country with approximately 1/3 of their trains being delayed or cancelled.
+My data actually shows its 43%.
 
-Swindon is renowned to be one of the worst train stations in the country with approximately 1/3 of their trains being delayed or cancelled.
+(https://www.swindonadvertiser.co.uk/news/25766133.swindon-train-station-remains-among-worst-country/)
 
-I wanted to see how often my mornings trains are actually late.
+I wanted to see how often my morning trains are actually late.
 
 
 ## Key findings
@@ -20,11 +22,11 @@ Based on 1,923 weekday trains, June–November 2026.
      Lead with your strongest finding (hint: fare bands, every month).
      Don't list everything - pick what's most interesting. -->
 
+- Off-peak trains had a 56% chance of being late or cancelled compared to peak trains 34%. 
 - Off-peak trains were by far the worst every month. This means in general all the off-peak trains are unreliable. i.e. the cheaper the train the more unreliable it is. 
-- Off-peak trains had a 56% chance of being delayed compared to peak trains 34%. This is a relatively huge difference.
-- Overall 43% of trains were late or cancelled with 39% of them delated by 5+ minutes plus 70 cancellations. Thats 2 in every 5 journeys!
-- Best train was the 7:32 being late or cancelled only 12% of the time and the worst was the the 11:22 and 12:22 which are late or cancelled about 65% of the time
--
+- Overall 43% of trains were late or cancelled with 39% of them delayed by 5+ minutes plus 70 cancellations. That's 2 in every 5 journeys!
+- Best train was the 07:32 being late or cancelled only 12% of the time and the worst was the 11:22 and 12:22 which are late or cancelled about 65% of the time
+- Monday was the best at about 38% and Wenesday to Friday was the worst with about 45%.
 
 ![% of each train late or cancelled, coloured by fare band](late_by_train.png)
 
@@ -38,10 +40,12 @@ Based on 1,923 weekday trains, June–November 2026.
      - one data-cleaning problem you found and fixed (engineering works is a great one)
      - what you used to analyse it -->
 
-- I collected the data from the national rail marketplace
-- I defined a train being late when it was behind schedule by 5 minutes or more
-- There were a few anomalous trains that ran on random times. these were removed.
+- I collected the data from the National Rail Historical Service Performance (HSP) API, via the Rail Data Marketplace, using a Python script (collect.py).
+- I defined a train being late when it was behind schedule by 5 minutes or more.
+- I defined a train being cancelled when no arrival time was recorded.
+- There were a few anomalous trains that only ran once each. These were removed.
 - Train timings were also slightly shifted during engineering works so I combined them with their intended service time as they were still a valid service.
+- Analysed in Python with pandas; charts with seaborn and matplotlib.
 
 ## What I learned
 
@@ -49,15 +53,16 @@ Based on 1,923 weekday trains, June–November 2026.
      Ideas: sample size (the 07:32 going from 3% to 12%), median vs mean,
      checking your data before trusting it, being proved wrong about autumn. -->
 
-- Sample size matters. With about 27 days of data the 07:32 was seen as almost perfect with only 3% of the time being delayed. Increasing the sample size showed it at 12% but still proves that it is the most reliable.
-- The mean time a train was delayed was 12 minutes. However this shouldn't be seen as the typical time a train is delayed as there were a lot of massive delays some being over 40+ mins which can push the mean up so using the median (9 minutes) can be a more suitable fit.
-- I assumed autumn would be the worst as leaves on tracks can cause disruptions. This theory was in fact refuted as the worst month was September at 54% and the best month was Novemeber at 34%.
+- Sample size matters. With about 29 journeys the 07:32 was seen as almost perfect with only 3% of the time being delayed. Increasing the sample size showed it at 12% but still proves that it is the most reliable.
+- The mean time a train was delayed was 12 minutes. However this shouldn't be seen as the typical time a train is delayed as there were a few very long delays some being over 40+ mins which can push the mean up so using the median (9 minutes) can be a more suitable fit.
+- I assumed the leaf-fall months would be the worst as leaves on tracks can cause disruptions. This theory was in fact refuted as the worst month was September at 53% and the best month was November at 34%.
 
 ## Limitations
 
-- The API only keeps about 6 months of history, so this covers summer and autumn only. I'm adding each new month as it becomes available.
+- The API only keeps about 6 months of history, so this covers summer and autumn only. I'll do a part 2 around february.
 - One route, one direction, mornings only (06:30–12:45).
 - "Late" means 5+ minutes - my own cut-off. "Cancelled" means no arrival time was recorded.
+- Covers June-November 2026 before GWR moved into public ownership.
 
 ## Run it yourself
 
