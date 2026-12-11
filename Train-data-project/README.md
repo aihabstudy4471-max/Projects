@@ -6,7 +6,7 @@ Swindon is one of the worst-performing stations in the country: only 30% of its 
 [Swindon Advertiser](https://www.swindonadvertiser.co.uk/news/25766133.swindon-train-station-remains-among-worst-country/)
 
 I wanted to see how often my morning trains are actually late.
-On my route, using my own definition, it was 43%.
+On my route, using my own definition, it was 43% late or cancelled.
 
 
 ## Key findings
