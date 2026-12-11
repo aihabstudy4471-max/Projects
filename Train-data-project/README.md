@@ -67,14 +67,14 @@ Based on 1,923 weekday trains, June–November 2026.
    $env:RDM_API_KEY = "your-key-here"      # PowerShell
    ```
 3. Install packages: `pip install requests pandas seaborn matplotlib jupyter`
-4. Edit `DATE_FROM` / `DATE_TO` in `collect.py`, then run `python collect.py`. This saves `delays_raw.csv` and can be stopped and restarted safely.
+4. Edit `DATE_FROM` / `DATE_TO` in `collect.py`, then run `python collect.py`. This saves `morning_raw.csv` and can be stopped and restarted safely.
 5. Open `analysis.ipynb` and Run All.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `collect.py` | Downloads every train's delay from the API into `delays_raw.csv` |
+| `collect.py` | Downloads every train's delay from the API into `morning_raw.csv` |
 | `analysis.ipynb` | Cleans the data, makes the charts, and writes up the conclusions |
 | `log.md.txt` | My development log - what I did each session and what I learned |
 | `*.png` | Charts saved from the notebook |

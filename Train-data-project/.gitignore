@@ -1,4 +1,3 @@
-delays_raw.csv
-delays.csv
+*.csv
 __pycache__/
 .env

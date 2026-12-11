@@ -1,6 +1,6 @@
 """
-collect.py - pulls Swindon -> Bath Spa delay data from the HSP API
-and saves it to delays_raw.csv (one row per train per day).
+collect.py - pulls train delay data from the HSP API (Swindon -> Bath Spa by default)
+and saves it to morning_raw.csv (one row per train per day).
 
 Safe to re-run: it skips trains it already saved, so you can collect
 a few weeks at a time without repeating requests.
@@ -19,7 +19,7 @@ DATE_FROM = date(2026, 12, 1)    # start of the period to collect
 DATE_TO = date(2026, 12, 21)     # end of the period to collect
 FROM_TIME = "0630"               # earliest departure from Swindon
 TO_TIME = "1245"                 # latest departure from Swindon
-OUTPUT_FILE = "delays_raw.csv"
+OUTPUT_FILE = "morning_raw.csv"
 PAUSE_SECONDS = 1.5              # wait between requests (keeps us under the rate limit)
 # ---------------------------------------------
 
