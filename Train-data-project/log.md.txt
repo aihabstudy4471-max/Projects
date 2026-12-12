@@ -238,3 +238,36 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Post on LinkedIn (draft ready)
 - Fill in my own notes in pandas_cheatsheet.md
 - Part 2 around February: did anything change after GWR moved into public ownership? Compare like-for-like months where possible
+
+## 2026-12-12 - Evening commute (Bath Spa -> Swindon)
+
+### What I did
+- Collected the evening commute with collect.py: Bath Spa -> Swindon, 15:00-22:00, 1 June - 30 November 2026 (same period as the mornings). 2,067 trains; 1 train couldn't be downloaded (the API returned a server error, 500, every time)
+- Renamed delays_raw.csv to morning_raw.csv and made .gitignore ignore every CSV
+- Started evening.ipynb and did most of the analysis myself, reusing what I learned in the morning notebook
+- Cleaning: engineering works on 26-28 October retimed six trains by a minute or so (merged back with a retimed dictionary); removed three one-off departure times (20:28, 21:08, 21:19 - 4 journeys)
+- Used time bands (afternoon / rush hour 16:30-18:30 / late evening) instead of fare bands, because I don't know the evening fare times
+
+### Findings
+- Evening: 28.4% late, 33.3% late or cancelled, 102 cancelled (4.9%). Less often late than the morning (42.9%), but more cancellations (morning 3.6%)
+- Time bands are close (29% / 36% / 34%) - it's specific trains, not a time of day
+- Worst trains: 18:13 (~55%) and 21:13 (~52%). Both typically leave Bath about 5 minutes late, so their delay starts before Bath. Matches my experience: the 18:13 usually leaves around 18:17
+- Evening trains lose a median of only 1 minute on the journey (morning: 3). 872 left on time and still only lost 1
+- The evening timetable allows 25 minutes (morning: 23), and the actual journey takes about 26 minutes in BOTH directions - so the morning timetable is the problem, not the line. The 21:23 is given 29 minutes and gains time, like the 07:32
+- Friday evenings are worst (~47%, other days 28-32%), for almost every train, not just the worst two
+- Evening months improved through the year: July worst (~49%), October/November best (~22%). September was the worst morning month but a good evening month
+- Made a morning vs evening comparison table
+
+### What I learned
+- Check the title, labels and savefig filename every time I copy a chart cell - I overwrote morning charts by accident (fixed with git restore)
+- An if needs an else when every item needs a value (the colour dictionary crashed without it)
+- `in` checks if something is in a list; `==` checks one value
+- Markdown tables need the | characters - copying a displayed table loses them
+- "Percentage points" is the right term for the gap between two percentages
+
+### Next
+- Fix the copied notes in evening.ipynb (engineering-works note, one-offs note, x-label)
+- Save the morning per-train table with to_csv and plot morning + evening on one scatter chart
+- Month line chart with morning and evening together
+- "Fair test" idea: recalculate lateness as if every train were timetabled for a realistic 26 minutes - would mornings still look worse?
+- Write up the evening findings, then add them to the README
