@@ -317,3 +317,38 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Homework: find the six steps of collect.py in the code (list of trains, details per train, delay calculation, saving and skipping, pausing, API key from an environment variable)
 - Part 2 around February: after GWR's move to public ownership, plus afternoon Swindon -> Bath trains for my 5pm lecture
 - LinkedIn post about the fair test result
+
+## 2026-12-13 (evening) - Delay Repay: the payout function
+
+### What I did
+- Started the next stage: a Flask site with four features (leave-by calculator, peak vs off-peak value, Delay Repay counter, and later an ML delay predictor compared honestly against the simple per-train average)
+- Looked up GWR's Delay Repay rules (gwr.com):
+  - 15-29 min: single 25%, return 12.5%, season 25% of one journey
+  - 30-59 min: 50% / 25% / 50%
+  - 60-119 min: 100% / 50% / 100%
+  - 120+ min: 100% / 100% / 200%
+  - claims within 28 days; no compensation for planned engineering works
+- Bonus: GWR publishes its claim numbers. The busiest period this year was 28 June - 25 July (221,203 claims), which matches July being my worst evening month
+- Started delay_repay.ipynb and wrote payout_percent(arrival_delay, ticket_type) myself
+- Tested it on 10, 15, 29, 30, 60 and 130 minutes for single, return and season. All match GWR's table
+- Assumption: a cancelled train (blank delay) counts as a 30-minute delay, because the next train is usually 20-30 minutes later
+
+### Bugs I found and fixed
+- Used a different name inside the function from the one in the def line
+- No case for a single ticket at 120+ minutes, so p_percent never got a value
+- Halving for returns also halved the 120+ band (should be 100%, not 50%)
+- An else caught every ticket type, not just returns, so singles and seasons got halved too
+- A blank (NaN) delay crashed it: every comparison with NaN is False, so no if ran
+
+### What I learned
+- Test edge cases (14/15, 29/30) and every ticket type - my tests caught every wrong answer
+- Two separate ifs can BOTH run; if/elif/else means only one does
+- Code indented under an if only runs when that if is True ("wrapping")
+- pd.isna() checks for a blank value; handle blanks first, at the top
+- Make it work first with lots of ifs, then tidy it up
+
+### Next
+- Load morning_raw.csv and add a payout column with .apply() and a lambda
+- Remove the engineering-works days (no compensation for planned works)
+- Work out the average payout per train, then "journeys per week -> pounds per term"
+- Add a markdown note about the cancellation assumption
