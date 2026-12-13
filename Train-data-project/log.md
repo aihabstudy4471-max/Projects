@@ -294,4 +294,4 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 ### Next
 - Part 2 around February: after GWR's move to public ownership (13 Dec 2026). Include afternoon Swindon -> Bath trains for my 5pm lecture
 - LinkedIn post about the fair test result
-- Optional: delete the old train-delays.py test script
+- Done: deleted train-delays.py, added requirements.txt, renamed log.md.txt to log.md

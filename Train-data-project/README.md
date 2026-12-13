@@ -91,7 +91,7 @@ This is a "what if", not what passengers actually got: 26 minutes is a median es
    ```
    $env:RDM_API_KEY = "your-key-here"      # PowerShell
    ```
-3. Install packages: `pip install requests pandas seaborn matplotlib jupyter`
+3. Install packages: `pip install -r requirements.txt`
 4. Edit `DATE_FROM` / `DATE_TO` in `collect.py`, then run `python collect.py`. This saves `morning_raw.csv` and can be stopped and restarted safely.
 5. For the evening, change `FROM_STATION` to `"BTH"`, `TO_STATION` to `"SWI"`, `FROM_TIME`/`TO_TIME` to `"1500"`/`"2200"` and `OUTPUT_FILE` to `"evening_raw.csv"`, then run it again.
 6. Open `analysis.ipynb` and Run All (this also saves the CSVs the evening notebook needs), then open `evening.ipynb` and Run All.
@@ -103,5 +103,6 @@ This is a "what if", not what passengers actually got: 26 minutes is a median es
 | `collect.py` | Downloads every train's delay from the API into `morning_raw.csv` |
 | `analysis.ipynb` | Morning analysis: cleans the data, makes the charts, and writes up the conclusions |
 | `evening.ipynb` | Evening analysis, the morning vs evening comparison and the fair test |
-| `log.md.txt` | My development log - what I did each session and what I learned |
+| `log.md` | My development log - what I did each session and what I learned |
+| `requirements.txt` | The Python packages needed to run it |
 | `*.png` | Charts saved from the notebook |
