@@ -271,3 +271,27 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Month line chart with morning and evening together
 - "Fair test" idea: recalculate lateness as if every train were timetabled for a realistic 26 minutes - would mornings still look worse?
 - Write up the evening findings, then add them to the README
+
+## 2026-12-13 - Comparing directions and the fair test
+
+### What I did
+- Saved the morning per-train and by-month tables with to_csv so the evening notebook can read them
+- Plotted morning and evening on one scatter chart (scatter_both_directions.png) and one month line chart (month_line_both_directions.png)
+- Did the "fair test": recalculated every train's delay as if it were timetabled for 26 minutes, in both notebooks, and made fair_test.png
+- Wrote up evening.ipynb: intro, notes under each chart, Conclusions and Limitations (with Claude's help)
+- Added an evening section and a fair-test section to the README
+
+### Findings
+- Both directions take about 26 minutes; the morning timetable allows 23, the evening 25
+- Month by month the evening was better than the morning except July; the worst months were different in each direction
+- Fair test: with an honest 26-minute timetable, morning = 26.7% late or cancelled, evening = 32.4%. The result flips - the morning's lateness is mostly the timetable
+
+### What I learned
+- plt.plot takes x and y as positional lists, not x= / y=
+- to_csv / read_csv to pass a table from one notebook to another
+- Comparing like with like can change the conclusion completely
+
+### Next
+- Part 2 around February: after GWR's move to public ownership (13 Dec 2026). Include afternoon Swindon -> Bath trains for my 5pm lecture
+- LinkedIn post about the fair test result
+- Optional: delete the old train-delays.py test script
