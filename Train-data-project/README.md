@@ -1,4 +1,4 @@
-# How often is my train late? Swindon → Bath Spa
+# How often is my train late? Swindon ↔ Bath Spa
 
 I commute to university from Swindon to Bath Spa station.
 Swindon is one of the worst-performing stations in the country: only 30% of its services are on time, ranking it 2,498th out of 2,639 stations.
@@ -8,8 +8,11 @@ Swindon is one of the worst-performing stations in the country: only 30% of its 
 I wanted to see how often my trains are actually late, in both directions.
 Using my own definition, 43% of my morning trains and 33% of my evening trains were late or cancelled.
 
+**Headline finding:** both directions take about 26 minutes, but the morning timetable only allows 23. If both were timetabled honestly, the result flips: the morning would be late or cancelled about 27% of the time and the evening 32%. The morning trains aren't worse - the timetable is. ([More on the fair test](#is-the-evening-really-more-reliable-the-fair-test))
 
-## Key findings
+![With an honest 26-minute timetable, morning trains would be more reliable](fair_test.png)
+
+## Morning: Swindon → Bath Spa
 
 Based on 1,923 weekday trains, June–November 2026.
 
@@ -46,8 +49,6 @@ Both directions take about 26 minutes, but the morning timetable allows only 23 
 ![Both directions take about 26 minutes; the morning timetable just allows less time](scatter_both_directions.png)
 
 To compare them fairly I recalculated every train's delay as if it had been timetabled for an honest 26 minutes. **The result flips:** the morning would be late or cancelled 26.7% of the time and the evening 32.4%. So the morning trains aren't really worse - most of their "lateness" comes from a timetable that promises a journey that can't be done in 23 minutes.
-
-![With an honest 26-minute timetable, morning trains would be more reliable](fair_test.png)
 
 This is a "what if", not what passengers actually got: 26 minutes is a median estimate, and it can't remove delays that started before the station.
 
@@ -94,14 +95,14 @@ This is a "what if", not what passengers actually got: 26 minutes is a median es
 3. Install packages: `pip install -r requirements.txt`
 4. Edit `DATE_FROM` / `DATE_TO` in `collect.py`, then run `python collect.py`. This saves `morning_raw.csv` and can be stopped and restarted safely.
 5. For the evening, change `FROM_STATION` to `"BTH"`, `TO_STATION` to `"SWI"`, `FROM_TIME`/`TO_TIME` to `"1500"`/`"2200"` and `OUTPUT_FILE` to `"evening_raw.csv"`, then run it again.
-6. Open `analysis.ipynb` and Run All (this also saves the CSVs the evening notebook needs), then open `evening.ipynb` and Run All.
+6. Open `morning.ipynb` and Run All (this also saves the CSVs the evening notebook needs), then open `evening.ipynb` and Run All.
 
 ## Files
 
 | File | What it does |
 |---|---|
 | `collect.py` | Downloads every train's delay from the API into `morning_raw.csv` |
-| `analysis.ipynb` | Morning analysis: cleans the data, makes the charts, and writes up the conclusions |
+| `morning.ipynb` | Morning analysis: cleans the data, makes the charts, and writes up the conclusions |
 | `evening.ipynb` | Evening analysis, the morning vs evening comparison and the fair test |
 | `log.md` | My development log - what I did each session and what I learned |
 | `requirements.txt` | The Python packages needed to run it |

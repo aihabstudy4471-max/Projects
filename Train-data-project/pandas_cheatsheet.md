@@ -1,6 +1,6 @@
 # Pandas cheat sheet
 
-Patterns I've used in the train delay project. Each one has a real example from analysis.ipynb.
+Patterns I've used in the train delay project. Each one has a real example from morning.ipynb.
 Under each one, write what it does **in your own words** - that's the part that makes it stick.
 
 ---
