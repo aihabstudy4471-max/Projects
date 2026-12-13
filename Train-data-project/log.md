@@ -296,3 +296,24 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - LinkedIn post about the fair test result
 - Done: deleted train-delays.py, added requirements.txt, renamed log.md.txt to log.md
 - Done: renamed analysis.ipynb to morning.ipynb (older entries above still use the old name)
+
+## 2026-12-13 (later) - Interview practice and tidying up
+
+### What I did
+- Practised explaining the project out loud, interview style, with Claude asking the questions
+- Tidied the repo: deleted train-delays.py, added requirements.txt, renamed log.md.txt to log.md and analysis.ipynb to morning.ipynb
+- Put the fair-test headline and chart at the top of the README, so it's the first thing people see
+
+### What I learned (from the practice)
+- The article's 30% is trains ON TIME (probably within 1 minute); my 43% is late (5+ min) or cancelled. They measure different things, so my data supports the article rather than confirms it. At a 1-minute cut-off almost every morning train would count as late
+- Lead with the punchline: the morning trains aren't worse, the timetable is
+- The fair test is a "what if", so say "would be", not "are"
+- Fair test weaknesses: 26 minutes is one median applied to every train; it can't fix delays that started before the station; cancellations stay the same
+- Median vs mean: the median isn't pulled up by a few 80-minute delays, but it hides them - that's why my main measure is % late or cancelled, which still counts them
+- Explaining data cleaning: say how I spotted the problem (counting days each train ran), the numbers, and why I removed one group but merged the other
+- The missing train was a 500 error (server side, couldn't fix), not a 403 (access/key problem)
+
+### Next
+- Homework: find the six steps of collect.py in the code (list of trains, details per train, delay calculation, saving and skipping, pausing, API key from an environment variable)
+- Part 2 around February: after GWR's move to public ownership, plus afternoon Swindon -> Bath trains for my 5pm lecture
+- LinkedIn post about the fair test result
