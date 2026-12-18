@@ -352,3 +352,34 @@ Goal: use historical delay data to estimate how likely a given train is to be la
 - Remove the engineering-works days (no compensation for planned works)
 - Work out the average payout per train, then "journeys per week -> pounds per term"
 - Add a markdown note about the cancellation assumption
+
+## 2026-12-18 - Delay Repay: £ per term
+
+### What I did
+- Posted part 2 on LinkedIn (evening + fair test, with fair_test.png and the scatter)
+- Used .apply() with a lambda to add a payout column to the morning and evening data
+- Removed the one-off and engineering-works trains as there is no compensation for them if delayed
+- Used groupby to get average % payout pet train, then turned it into £ per term: % / 100 * price * journeys per week * week 
+- Assumptions: £9.50 return, 5 days a week, 12-week term, cancellation = 30 min late
+- Made the repay scenarios bar chart (best / any / worst)
+
+### Findings
+- Morning = £14.27, evening = £13.89, total = £28.16 a term catching any train
+- Best pair (07:32 + 15:13) = £11.17
+- Worst pair (11:22 + 21:13) = £57.73
+- Worst pair is still only about 10% of £570 spent
+- Morning is late more often but pays about the same because Delay Repay starts at 15 min and most morning lateness is a few minutes from the tight timetable
+- 21:13 pays more than 18:13 - its delays are longer (more 30+ min ones)
+- A return pays half the % of a single (12.5% vs 25%), even though mine costs about 4p more 
+
+### What I learned 
+- Expected value: averaging over every journey (including 0s) gives what you'd get back on average
+- Which column of GWR's table to use depends on the ticket you bought, not the direction
+- Bug: both £ figures were identical because both cells use df. This was fixed by giving each dataset its own name (morning_df and evening_df)
+- Check the top of a sorted list - weird values usually mean bad data (one-off trains)
+- One-column DataFrame = one colour; plot the column as a Series to colour each bar
+- Copy-pasting a chart cell overwrote fair_test.png again - fixed with git restore
+
+## Next 
+- Start the flask site
+
