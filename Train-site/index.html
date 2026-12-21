@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+</head>
+
+<body>
+   <h1>Are Swindon ↔ Bath trains actually reliable?</h1>
+
+   <p>I commute to university from Swindon to Bath (and back) by train. 
+      The data used here is taken from the Rail Data Marketplace 
+      from the Jun-Nov 2026 data which is about 4000 trains. Swindon train
+      station is ranked 2,363rd out of of 2,635. See <a href="https://www.swindonadvertiser.co.uk/news/25883699.swindon-train-station-improved-one-worst-uk/">here.</a>
+   </p>
+
+   <h2>The timetable is the real problem</h2>
+    
+   <p>The real timetable shows mornings being worse (43% late/cancelled) than evenings (33%). </p>
+   <p>This is unfair as both journeys take about 26 minutes (median journey time) but the morning 
+      timetable only allows 23 minutes. 
+   </p>
+   <p>When an honest timetable is given the results flip and mornings are actually better
+      with 27% of trains being late/cancelled and 32.4% of evening trains being late/cancelled.
+   </p>
+
+   <img src="fair_test.png" alt="not sure what to put here!" width="1000" height="500">
+   
+   <h2>Key numbers</h2>
+
+   <ul>
+      <li>1,923 morning trains and 2,063 evening trains.</li>
+      <li>Morning: 43% late/cancelled.</li>
+      <li>Evening: 33% late/cancelled.</li>
+      <li>Cancellations: 3.6% morning, 4.9% evening.</li>
+   </ul>
+      <p>Late trains were defined as being delayed by 5+ minutes</p>
+      <p>Cancelled trains were defined as having no recorded arrival time.</p>
+   <h2>Best and worst trains</h2>
+   <ul>
+      <li>Best morning train: 07:32 (12% late/cancelled)</li>
+      <li>Worst morning trains: 11:22 and 12:22 (about 65%)</li>
+      <li>Best evening train: 15:13 (about 22%)</li>
+      <li>Worst evening trains: 18:13 and 21:13 (over 50%)</li>
+   </ul>
+   
+   <a href="trains.html">Train checker</a>
+   <a href="delay-repay.html">Delay Repay</a>
+   <a href="methodology.html">How I did it</a>
+</body>
+</html>
+
