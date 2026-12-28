@@ -24,3 +24,9 @@
 
 ### Next
 - Template inheritance: base.html with a shared header, nav and footer
+
+### 2026-12-28 - Created base.html
+
+### What I learned 
+- View templates though Flask, not Go Live;
+- Anything inside {% block %} in the base gets replaced.
