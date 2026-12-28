@@ -1,12 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Document</title>
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block content %}
    <h1>Are Swindon ↔ Bath trains actually reliable?</h1>
 
    <p>I commute to university from Swindon to Bath (and back) by train. 
@@ -45,9 +39,6 @@
       <li>Worst evening trains: 18:13 and 21:13 (over 50%)</li>
    </ul>
    
-   <a href="/trains">Train checker</a>
-   <a href="/delay-repay">Delay Repay</a>
-   <a href="/methodology">How I did it</a>
-</body>
-</html>
+{% endblock %}
+
 
